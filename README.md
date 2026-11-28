@@ -14,6 +14,8 @@ mvn clean package exec:exec -Dbenchmarks="DatafakerSimpleMethods" -Ddatafaker.ve
 
 The `net.datafaker.benchmark.performance` package covers fresh and reused Faker instances, shared and per-worker generation, locale fallback, and bulk Java, JSON, and CSV output.
 
+For first-name, full-name, and street-address generation across the current Datafaker, Kotlin Faker, and JFairy builds, see the [JVM faker comparison](comparisons/jvm-fakers/README.md).
+
 ```sh
 ./mvnw clean package
 java -jar target/benchmarks.jar -l 'net.datafaker.benchmark.performance'
