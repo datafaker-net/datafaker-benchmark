@@ -1,6 +1,5 @@
 package net.datafaker.benchmark.password;
 
-import net.datafaker.benchmark.simplemethods.DatafakerSimpleMethods;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
@@ -34,24 +33,24 @@ public class DatafakerPassword {
     @Benchmark
     @BenchmarkMode(Mode.Throughput)
     public void password10(Blackhole blackhole) {
-        blackhole.consume(DATA_FAKER.internet().password(10, 10));
+        blackhole.consume(DATA_FAKER.credentials().password(10, 10));
     }
 
     @Benchmark
     @BenchmarkMode(Mode.Throughput)
     public void password10WithUpper(Blackhole blackhole) {
-        blackhole.consume(DATA_FAKER.internet().password(10, 10, true));
+        blackhole.consume(DATA_FAKER.credentials().password(10, 10, true));
     }
 
     @Benchmark
     @BenchmarkMode(Mode.Throughput)
     public void password10WithUpperLower(Blackhole blackhole) {
-        blackhole.consume(DATA_FAKER.internet().password(10, 10, true, true));
+        blackhole.consume(DATA_FAKER.credentials().password(10, 10, true, true));
     }
 
     @Benchmark
     @BenchmarkMode(Mode.Throughput)
     public void password10WithUpperLowerDigit(Blackhole blackhole) {
-        blackhole.consume(DATA_FAKER.internet().password(10, 10, true, true, true));
+        blackhole.consume(DATA_FAKER.credentials().password(10, 10, true, true, true));
     }
 }
