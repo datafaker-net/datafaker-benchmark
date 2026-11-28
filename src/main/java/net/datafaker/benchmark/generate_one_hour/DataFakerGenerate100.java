@@ -5,6 +5,7 @@ import net.datafaker.benchmark.Person;
 import net.datafaker.providers.base.Company;
 import net.datafaker.providers.base.Name;
 
+import java.time.ZoneId;
 import java.util.Date;
 
 public class DataFakerGenerate100 {
@@ -12,6 +13,7 @@ public class DataFakerGenerate100 {
         final Faker faker = new Faker();
         final Company company = faker.company();
         final Name name = faker.name();
+        final ZoneId zone = ZoneId.systemDefault();
         System.out.println(new Date());
         long start = System.nanoTime();
         long end = start + 60 * 60L * 1000 * 1000 * 1000L;
@@ -25,7 +27,7 @@ public class DataFakerGenerate100 {
             //person.setBlood(faker.medical().bloodGroup());
             person.setJob(faker.job().title());
             person.setPhone(faker.phoneNumber().cellPhone());
-            person.setBirthday(faker.date().birthday());
+            person.setBirthday(Date.from(faker.timeAndDate().birthday().atStartOfDay(zone).toInstant()));
             if ((i + 1) % 1000_000 == 0) {
                 System.out.println(new Date() + " " + (i + 1) + " " + (System.nanoTime() - start));
             }
